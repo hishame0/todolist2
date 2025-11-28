@@ -1,0 +1,24 @@
+services: 
+  node:
+    build: .
+    container_name: node01
+    ports: 
+      - 7000:7000
+    networks:
+      - docker01
+    env_file:
+      - ./back/.env
+  sql:
+    image: mysql:8.1
+    container_name: sql01
+    ports:
+      - 7777:3306
+    volumes:
+      - ./back/base.sql:/docker-entrypoint-initdb.d/init.sql:z
+    env_file:
+      - ./back/.env
+    networks:
+      - docker01
+networks:
+  docker01:
+    driver: bridge
